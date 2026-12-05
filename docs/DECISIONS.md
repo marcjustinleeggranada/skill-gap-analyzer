@@ -2,6 +2,12 @@
 
 Log of project decisions. Newest first. Add a dated entry for every decision, then commit and push it.
 
+## 2026-12-06 (architecture figure redrawn)
+
+- Redrew `docs/figures/architecture.png` in black and white, flowing top to bottom, to meet the paper's figure rule. The old one was colored and flowed left to right.
+- The PNG is now drawn by `docs/figures/make_architecture.py` (matplotlib). `architecture.mmd` was changed to the same top-to-bottom, black-and-white layout.
+- Kept the same file name, because the paper loads it from a raw GitHub URL.
+
 ## 2026-11-01 (Chapter 4 screenshots recaptured)
 
 - Recaptured the five images in `results/screenshots/final/` so they show the reworded draft notice from commit `d0897b3`.

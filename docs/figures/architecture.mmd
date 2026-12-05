@@ -1,6 +1,10 @@
-flowchart LR
-  A[Streamlit screen<br/>skills picked from list of 112<br/>plus typed variants] --> B[Skill Input module<br/>maps variants to standard names<br/>39 synonyms]
+%% Black and white, top to bottom. The PNG is drawn by make_architecture.py.
+flowchart TB
+  A[Streamlit screen, input<br/>skills picked from list of 112<br/>plus typed variants] --> B[Skill Input module<br/>maps variants to standard names<br/>39 synonyms]
   B --> C[Matching module<br/>TF-IDF vectorizer fitted on 8 role documents<br/>cosine similarity, top 3 roles]
-  D[(Role profiles<br/>240 role-skill rows)] --> C
+  D[Role profiles<br/>240 role-skill rows] --> C
   C --> E[Skill Gap module<br/>missing skills per role<br/>heaviest TF-IDF weight first]
-  E --> F[Streamlit screen<br/>3 roles, scores,<br/>matched and missing skills]
+  E --> F[Streamlit screen, output<br/>3 roles, scores,<br/>matched and missing skills]
+  classDef bw fill:#ffffff,stroke:#000000,color:#000000,stroke-width:1px
+  class A,B,C,D,E,F bw
+  linkStyle default stroke:#000000
