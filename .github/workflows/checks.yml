@@ -1,0 +1,24 @@
+name: Checks
+
+# Runs the test cases and the accuracy evaluation online.
+# Open the Actions tab, pick "Checks", then press "Run workflow".
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run test cases
+        run: python tests/test_cases.py
+      - name: Run accuracy evaluation
+        run: python -m src.evaluate

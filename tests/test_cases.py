@@ -260,3 +260,4 @@ if __name__ == "__main__":
         print(f"{r['id']} {r['result'].upper():4} {r['input']} -> {r['actual'][:90]}")
     passed = sum(r["result"] == "pass" for r in rows)
     print(f"\n{passed} of {len(rows)} test cases passed.")
+    sys.exit(0 if passed == len(rows) else 1)

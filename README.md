@@ -59,6 +59,10 @@ python tests/test_cases.py
 
 This runs 28 test cases and writes `results/test_cases.csv` with the input, expected result, actual result and pass or fail for each. After `pip install -r requirements-dev.txt`, `pytest tests/test_cases.py` runs the same cases.
 
+### Run the checks online
+
+The tests and the evaluation also run on GitHub, with nothing to install. Open the repository's **Actions** tab, choose **Checks**, press **Run workflow**, then open the run to see each step's output. They also run on every push to main.
+
 ## How it works
 
 1. The Matching module builds one document per role from its skill list.
